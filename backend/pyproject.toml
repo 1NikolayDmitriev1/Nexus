@@ -37,3 +37,6 @@ line-length = 88
 venvPath = "."
 venv = ".venv"
 
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"

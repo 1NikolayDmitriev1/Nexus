@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -15,6 +16,7 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://nexus:nexus_secret@localhost:5432/nexus_db"
     )
     redis_url: str = "redis://localhost:6379/0"
+    jwt_secret_key: str = Field(default="", min_length=32, validate_default=True)
 
 
 settings = Settings()
