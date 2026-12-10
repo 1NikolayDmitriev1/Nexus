@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
@@ -42,7 +42,9 @@ def test_token_roundtrip():
 
 def test_token_with_wrong_signature_is_rejected():
     fake = jwt.encode(
-        {"sub": "1"}, "attacker-key-that-is-at-least-32-bytes", algorithm="HS256"
+        {"sub": "1", "exp": datetime.now(UTC) + timedelta(minutes=5)},
+        "attacker-key-that-is-at-least-32-bytes",
+        algorithm="HS256",
     )
     with pytest.raises(jwt.InvalidSignatureError):
         decode_access_token(fake)
