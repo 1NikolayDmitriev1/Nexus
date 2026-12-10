@@ -20,7 +20,7 @@ services:
       - nexus-net
 
   redis:
-    image: redis:7-alpine
+    image: redis:8
     container_name: nexus_redis
     restart: unless-stopped
     ports:

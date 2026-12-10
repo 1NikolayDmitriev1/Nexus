@@ -88,7 +88,7 @@ Every single event flying through the wire is validated through Pydantic v2 mode
 01_nexus/
 ├── AGENTS.md                 # Repository engineering & security invariants
 ├── README.md                 # Main project documentation
-├── docker-compose.yml        # PostgreSQL 16 (pgvector) + Redis 7
+├── docker-compose.yml        # PostgreSQL 16 (pgvector) + Redis 8
 ├── backend/
 │   ├── pyproject.toml        # Python dependencies & config
 │   ├── README.md             # Backend setup guide
