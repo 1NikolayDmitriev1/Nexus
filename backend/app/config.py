@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+asyncpg://nexus:nexus_secret@localhost:5432/nexus_db"
     )
+    # Separate database for pytest: tests never touch the dev data in nexus_db.
+    test_database_url: str = (
+        "postgresql+asyncpg://nexus:nexus_secret@localhost:5432/nexus_test"
+    )
     redis_url: str = "redis://localhost:6379/0"
     jwt_secret_key: str = Field(default="", min_length=32, validate_default=True)
 
