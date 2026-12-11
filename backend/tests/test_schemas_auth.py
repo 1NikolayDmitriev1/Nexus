@@ -42,3 +42,13 @@ def test_register_request_accepts_valid_data():
 def test_register_request_rejects_short_password():
     with pytest.raises(ValidationError):
         RegisterRequest(email="nik@company.ua", password="1234567")
+
+
+def test_register_request_rejects_long_password():
+    with pytest.raises(ValidationError):
+        RegisterRequest(email="nik@company.ua", password="a" * 129)
+
+
+def test_register_request_accepts_max_length_password():
+    req = RegisterRequest(email="nik@company.ua", password="a" * 128)
+    assert len(req.password) == 128
