@@ -17,7 +17,7 @@
 - **AI:** Gemini and Claude behind one provider interface; tool calling (own agent loop, no agent framework) and structured outputs; Langfuse.
 - **Frontend (planned):** Next.js 15 (App Router), TypeScript strict mode, Tailwind CSS, `shadcn/ui`, TanStack Query.
 - **MCP server (planned):** TypeScript, exposes Nexus tools to MCP clients through the public API only.
-- **Infrastructure:** Docker Compose locally (PostgreSQL, Redis, MinIO); AWS (ECS Fargate, RDS, S3) via Terraform; GitHub Actions.
+- **Infrastructure:** Docker Compose locally (PostgreSQL, Redis, MinIO); deployment to a VPS with Docker Compose; GitHub Actions. AWS (ECS Fargate, RDS, S3) via Terraform replaces the VPS only if time allows.
 - **Layer Boundaries (`backend/app/`):**
   - `api/`: HTTP/SSE routers, request validation, auth dependencies. No raw SQL or business logic.
   - `services/`: business workflows — agent orchestration (tool calling loop), report generation, citation verification, quota settlement. No FastAPI `Request`/`HTTPException` coupling where avoidable.
@@ -27,7 +27,7 @@
   - `models/`: SQLAlchemy 2.0 `DeclarativeBase` + `Mapped` models.
   - `schemas/`: Pydantic v2 DTOs (`OpenAPI -> TypeScript` contract-first source of truth) and LLM output schemas.
   - `core/`: config (`pydantic-settings`), async DB engine/session, security primitives.
-  - `research/`: **prototype** (web search pipeline). Replaced by the project/check domain model in week 3; do not extend it.
+  - `research/`: **prototype** (web search pipeline). Replaced by the project/check domain model in week 4; do not extend it.
 
 ## 3. Database & Concurrency Invariants
 - **Naming & Defaults:** Always attach an explicit `naming_convention` to `Base.metadata` and define both Python defaults and PostgreSQL `server_default` on timestamps/defaults.
