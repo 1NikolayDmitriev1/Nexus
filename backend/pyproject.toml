@@ -5,7 +5,6 @@ description = "Nexus: AI due diligence assistant for real estate documents (back
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-  # Prototype web search (app/research/fetcher.py); removed when the domain model replaces it (week 4).
   "ddgs>=9.0.0",
   "fastapi>=0.162.0",
   "google-genai>=3.0.0",
@@ -41,6 +40,5 @@ venv = ".venv"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-# One event loop for the whole run: a session-wide engine and every test share it.
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"

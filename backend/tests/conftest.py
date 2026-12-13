@@ -12,7 +12,6 @@ from app.models import Base
 
 @pytest.fixture(scope="session")
 async def engine() -> AsyncGenerator[AsyncEngine]:
-    """Connect to the test database once per run and make sure its tables exist."""
     test_engine = create_async_engine(settings.test_database_url)
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
@@ -22,7 +21,6 @@ async def engine() -> AsyncGenerator[AsyncEngine]:
 
 @pytest.fixture
 async def db_session(engine: AsyncEngine) -> AsyncGenerator[AsyncSession]:
-    """Give each test its own session and undo everything it wrote, even commits."""
     async with engine.connect() as conn:
         transaction = await conn.begin()
         session = AsyncSession(
@@ -37,8 +35,6 @@ async def db_session(engine: AsyncEngine) -> AsyncGenerator[AsyncSession]:
 
 @pytest.fixture
 async def client(db_session: AsyncSession) -> AsyncGenerator[httpx.AsyncClient]:
-    """Call the real app over in-memory HTTP, with routers using the test session."""
-
     async def override_get_db() -> AsyncGenerator[AsyncSession]:
         try:
             yield db_session

@@ -15,7 +15,6 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+asyncpg://nexus:nexus_secret@localhost:5432/nexus_db"
     )
-    # Separate database for pytest: tests never touch the dev data in nexus_db.
     test_database_url: str = (
         "postgresql+asyncpg://nexus:nexus_secret@localhost:5432/nexus_test"
     )
