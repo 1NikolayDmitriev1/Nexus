@@ -1,9 +1,12 @@
 from collections.abc import AsyncGenerator
 
+import httpx
 import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
 from app.config import settings
+from app.core.database import get_db
+from app.main import app
 from app.models import Base
 
 
@@ -30,3 +33,21 @@ async def db_session(engine: AsyncEngine) -> AsyncGenerator[AsyncSession]:
         yield session
         await session.close()
         await transaction.rollback()
+
+
+@pytest.fixture
+async def client(db_session: AsyncSession) -> AsyncGenerator[httpx.AsyncClient]:
+    """Call the real app over in-memory HTTP, with routers using the test session."""
+
+    async def override_get_db() -> AsyncGenerator[AsyncSession]:
+        try:
+            yield db_session
+        except Exception:
+            await db_session.rollback()
+            raise
+
+    app.dependency_overrides[get_db] = override_get_db
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        yield client
+    app.dependency_overrides.clear()
