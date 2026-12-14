@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import StreamingResponse
 
 from app.api.auth import router as auth_router
+from app.api.login import router as login_router
 from app.research.generator import generate_research_stream
 from app.schemas import ResearchRequest
 
@@ -16,6 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(login_router)
 
 
 @app.post("/api/research")
