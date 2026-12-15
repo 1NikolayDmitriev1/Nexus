@@ -17,10 +17,10 @@ async def test_correct_password_returns_token(
     response = await client.post(
         LOGIN_URL, json={"email": "test_user@test.com", "password": "12345678"}
     )
+    assert response.status_code == 200
     token = response.json()["access_token"]
     user = await get_user_by_email(db_session, "test_user@test.com")
     assert user is not None
-    assert response.status_code == 200
     assert decode_access_token(token) == str(user.id)
 
 
