@@ -11,7 +11,7 @@ from app.schemas.auth import RegisterRequest, UserResponse
 def test_user_response_never_contains_password_hash():
     user = User(
         id=uuid.uuid4(),
-        email="nik@company.ua",
+        email="test_user@test.com",
         hashed_password="$argon2id$v=19$fake",
         is_superuser=False,
         created_at=datetime.now(UTC),
@@ -24,7 +24,7 @@ def test_user_response_never_contains_password_hash():
 
 
 def test_register_request_rejects_extra_field():
-    body = {"email": "nik@company.ua", "password": "12345678", "is_superuser": True}
+    body = {"email": "test_user@test.com", "password": "12345678", "is_superuser": True}
 
     with pytest.raises(ValidationError) as exc:
         RegisterRequest.model_validate(body)
@@ -33,22 +33,22 @@ def test_register_request_rejects_extra_field():
 
 
 def test_register_request_accepts_valid_data():
-    req = RegisterRequest(email="nik@company.ua", password="12345678")
+    req = RegisterRequest(email="test_user@test.com", password="12345678")
 
     assert req.password == "12345678"
-    assert req.email == "nik@company.ua"
+    assert req.email == "test_user@test.com"
 
 
 def test_register_request_rejects_short_password():
     with pytest.raises(ValidationError):
-        RegisterRequest(email="nik@company.ua", password="1234567")
+        RegisterRequest(email="test_user@test.com", password="1234567")
 
 
 def test_register_request_rejects_long_password():
     with pytest.raises(ValidationError):
-        RegisterRequest(email="nik@company.ua", password="a" * 129)
+        RegisterRequest(email="test_user@test.com", password="a" * 129)
 
 
 def test_register_request_accepts_max_length_password():
-    req = RegisterRequest(email="nik@company.ua", password="a" * 128)
+    req = RegisterRequest(email="test_user@test.com", password="a" * 128)
     assert len(req.password) == 128
