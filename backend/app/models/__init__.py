@@ -1,6 +1,7 @@
 from .base import Base, TimestampMixin
 from .document_chunk import DocumentChunk
 from .message import Message, MessageRole
+from .refresh_tokens import RefreshToken
 from .research_thread import ResearchThread, ThreadStatus
 from .token_ledger import TokenLedger
 from .user import User
@@ -12,6 +13,7 @@ __all__ = [
     "DocumentChunk",
     "Message",
     "MessageRole",
+    "RefreshToken",
     "ResearchThread",
     "ThreadStatus",
     "TimestampMixin",
